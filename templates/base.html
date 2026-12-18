@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark">
+    <title>{% block title %}Derma AI - Early Dermatological Diagnosis Using CNN{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- font-display=optional: non-blocking load so first paint is instant -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=optional" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=optional" rel="stylesheet"></noscript>
+    <style>
+        /* Critical inline — avoids FOUC before stylesheet loads */
+        body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Plus Jakarta Sans", system-ui, sans-serif; }
+    </style>
+</head>
+<body>
+    <div class="liquid-ambient-backdrop" aria-hidden="true"></div>
+
+    <!-- TOP LIQUID GLASS NAVBAR -->
+    <header class="navbar" data-liquid-glass="true" data-radius="0" data-tint="0.55">
+        <a href="{{ url_for('home') }}" class="brand-container">
+            <div class="brand-icon">🔬</div>
+            <div class="brand-text">
+                <h1>DERMA AI</h1>
+                <span>Intelligent CNN Dermatological System</span>
+            </div>
+        </a>
+
+        <div class="nav-actions">
+            {% if session.get('user_id') %}
+                <span class="user-badge {% if session.get('role') == 'doctor' %}doctor{% endif %}">
+                    {% if session.get('role') == 'doctor' %}🩺 Dr. {% else %}👤 {% endif %}
+                    {{ session.get('full_name') }}
+                    <span style="font-size: 11px; opacity: 0.7; text-transform: uppercase;">({{ session.get('role') }})</span>
+                </span>
+                
+                {% if session.get('role') == 'patient' %}
+                    <a href="{{ url_for('patient_dashboard') }}" class="btn btn-outline btn-sm">My Portal</a>
+                {% elif session.get('role') == 'doctor' %}
+                    <a href="{{ url_for('doctor_dashboard') }}" class="btn btn-outline btn-sm">Doctor Console</a>
+                {% endif %}
+                
+                <a href="{{ url_for('logout') }}" class="btn btn-outline btn-sm" style="color: #fda4af; border-color: rgba(244, 63, 94, 0.45); background: rgba(244, 63, 94, 0.14); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);">Logout</a>
+            {% else %}
+                <a href="{{ url_for('home') }}" class="btn btn-primary btn-sm">Home & Login</a>
+            {% endif %}
+        </div>
+    </header>
+
+    <!-- FLASH NOTIFICATIONS -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="alert-container">
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">
+                        <span>{{ message }}</span>
+                        <button onclick="this.parentElement.remove()" style="background:none; border:none; color:inherit; cursor:pointer; font-weight:bold; font-size:16px;">&times;</button>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <!-- MAIN BODY CONTENT -->
+    <main class="main-wrapper">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- LIQUID SMOKED GLASS FOOTER -->
+    <footer class="footer">
+        <p><strong>Derma AI</strong> &bull; Multi-Disease CNN Dermatological System &bull; Vitiligo, Acne, Eczema, Psoriasis, Skin Cancer &bull; Dharwad Specialist Network</p>
+    </footer>
+
+    <!-- Official Aceternity UI Liquid Glass Refraction Engine — deferred so it never blocks first paint -->
+    <script src="{{ url_for('static', filename='js/liquid-glass.js') }}" defer></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

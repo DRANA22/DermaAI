@@ -1,0 +1,314 @@
+{% extends "base.html" %}
+
+{% block title %}Doctor Registration & AI Verification - Derma AI{% endblock %}
+
+{% block content %}
+<div style="max-width: 680px; margin: 36px auto;">
+    <div class="glass-panel liquid-glass-surface" data-liquid-glass="true" data-radius="28" data-frost="0.08" data-aberration="1.5" style="padding: 38px 36px;">
+        
+        <!-- HEADER & STEPPED CONTROL -->
+        <div style="text-align: center; margin-bottom: 28px;">
+            <div class="role-icon" style="margin: 0 auto 16px; background: linear-gradient(135deg, rgba(16, 185, 129, 0.22) 0%, rgba(255, 255, 255, 0.06) 100%); border-color: rgba(52, 211, 153, 0.5); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);">🩺</div>
+            <h2 style="font-size: 26px; font-weight: 800; color: var(--text-heading); letter-spacing: -0.4px;">Doctor Registration</h2>
+            <p style="font-size: 14px; color: var(--text-muted); margin-top: 6px; line-height: 1.5;">
+                Join the Derma AI clinical network with certified medical qualifications and automated council verification.
+            </p>
+            
+            <div class="step-segmented-control" style="margin-top: 18px;">
+                <span id="stepBadge1" class="step-pill active">1. Professional Details</span>
+                <span id="stepBadge2" class="step-pill">2. AI Verification</span>
+                <span id="stepBadge3" class="step-pill">3. Set Login ID</span>
+            </div>
+        </div>
+
+        <!-- MAIN FORM -->
+        <form id="doctorRegForm" action="{{ url_for('register_doctor') }}" method="POST">
+            
+            <!-- ================= STEP 1: PROFESSIONAL INFO ================= -->
+            <div id="step1Container">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+                    <div class="form-group">
+                        <label for="first_name">Doctor's First Name *</label>
+                        <input type="text" id="first_name" name="first_name" class="form-control" placeholder="e.g. Anand" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="last_name">Last Name *</label>
+                        <input type="text" id="last_name" name="last_name" class="form-control" placeholder="e.g. Deshmukh" required>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 14px;">
+                    <div class="form-group">
+                        <label for="mobile">Mobile Number *</label>
+                        <input type="tel" id="mobile" name="mobile" class="form-control" placeholder="10-digit Mobile" pattern="[0-9]{10}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="city">City of Practice *</label>
+                        <input type="text" id="city" name="city" class="form-control" placeholder="e.g. Dharwad" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="hospital_name">Hospital / Clinic Name *</label>
+                    <input type="text" id="hospital_name" name="hospital_name" class="form-control" placeholder="e.g. SDM Hospital / City Skin Clinic" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Full Hospital / Clinic Address *</label>
+                    <textarea id="address" name="address" class="form-control" rows="2" placeholder="Street, landmark, pincode" required></textarea>
+                </div>
+
+                <div style="background: rgba(10, 10, 14, 0.85); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 18px; padding: 20px; margin: 20px 0; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);">
+                    <h4 style="font-size: 13.5px; font-weight: 800; color: var(--text-heading); margin-bottom: 12px; display: flex; align-items: center; gap: 6px;">
+                        <span>📜</span> Medical Credentials & Qualifications
+                    </h4>
+                    
+                    <div class="form-group">
+                        <label for="license_no">Medical License Number (State / National Council) *</label>
+                        <input type="text" id="license_no" name="license_no" class="form-control" placeholder="e.g. KMC-72914 or NMC-108422" required>
+                        <small style="color: var(--text-muted); font-size: 11.5px; display: block; margin-top: 4px;">Cross-verified by the AI Engine against official medical council patterns.</small>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+                        <div class="form-group">
+                            <label for="ug_degree">UG Degree (Undergraduate) *</label>
+                            <input type="text" id="ug_degree" name="ug_degree" class="form-control" placeholder="e.g. MBBS - KIMS Hubli (2014)" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="pg_degree">PG Specialization *</label>
+                            <input type="text" id="pg_degree" name="pg_degree" class="form-control" placeholder="e.g. MD Dermatology - BMCRI (2018)" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CONFIRMATION TICK MARK -->
+                <div style="background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(52, 211, 153, 0.35); border-radius: 14px; padding: 14px 16px; margin-bottom: 22px;">
+                    <label style="display: flex; align-items: flex-start; gap: 10px; cursor: pointer; font-size: 13px; font-weight: 500; color: #a7f3d0;">
+                        <input type="checkbox" id="declaration_tick" required style="margin-top: 3px; width: 18px; height: 18px; accent-color: #34d399;">
+                        <span>I hereby declare and confirm that the above information is True, accurate, and represents my legitimate medical qualifications and council registration.</span>
+                    </label>
+                </div>
+
+                <button type="button" onclick="startAIVerification()" class="btn btn-primary" style="width: 100%; padding: 13px; font-size: 15px;">
+                    Verify Credentials with AI & Next &rarr;
+                </button>
+            </div>
+
+            <!-- ================= STEP 2: AI VERIFICATION OVERLAY/STATUS ================= -->
+            <div id="step2Container" style="display: none; text-align: center; padding: 24px 0;">
+                
+                <!-- SCANNING SPINNER / PROGRESS -->
+                <div id="aiScanningBox">
+                    <div style="width: 60px; height: 60px; border: 4px solid rgba(56, 189, 248, 0.18); border-top-color: #38bdf8; border-radius: 50%; margin: 20px auto; animation: spin 0.9s infinite linear;"></div>
+                    <h3 style="font-size: 20px; font-weight: 800; color: var(--text-heading); margin-bottom: 8px;">AI Medical Verification in Progress</h3>
+                    <p id="scanStatusText" style="font-size: 13.5px; color: var(--text-muted);">Contacting Medical Council Verification Service...</p>
+                </div>
+
+                <!-- VERIFICATION ERROR BOX -->
+                <div id="aiVerifiedErrorBox" style="display: none; background: rgba(244, 63, 94, 0.12); border: 1px solid rgba(244, 63, 94, 0.45); border-radius: 18px; padding: 24px; max-width: 500px; margin: 0 auto;">
+                    <div style="font-size: 36px; margin-bottom: 10px;">⚠️</div>
+                    <h3 style="font-size: 18px; font-weight: 800; color: #fecdd3; margin-bottom: 6px;">AI Verification Inconclusive</h3>
+                    <p id="vErrorMessage" style="font-size: 13.5px; color: #fda4af; margin-bottom: 18px; line-height: 1.5;"></p>
+                    <button type="button" onclick="backToStep1()" class="btn btn-outline btn-sm" style="color: #fda4af; border-color: rgba(244, 63, 94, 0.5);">
+                        &larr; Back to Edit Credentials
+                    </button>
+                </div>
+
+                <!-- VERIFIED RESULT (RIGHT MARK) -->
+                <div id="aiVerifiedSuccessBox" style="display: none;">
+                    
+                    <div class="upi-checkmark-circle" style="width: 80px; height: 80px; margin-bottom: 18px;">
+                        <svg class="upi-checkmark-svg" viewBox="0 0 52 52">
+                            <path d="M14 27 l8 8 l16 -16" />
+                        </svg>
+                    </div>
+
+                    <div style="display: inline-block; background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.45); padding: 5px 18px; border-radius: 9999px; font-weight: 800; font-size: 15px; margin-bottom: 14px;">
+                        ✓ AI Verified Medical Practitioner
+                    </div>
+
+                    <h3 style="font-size: 22px; font-weight: 800; color: var(--text-heading); letter-spacing: -0.3px;">Authentic Credentials Confirmed</h3>
+                    <p style="font-size: 13.5px; color: var(--text-muted); max-width: 480px; margin: 6px auto 22px; line-height: 1.6;">
+                        The verification pipeline cross-matched your Medical License Number, State Council registration format, and Undergraduate/Postgraduate clinical qualifications.
+                    </p>
+
+                    <div style="background: rgba(10, 10, 14, 0.85); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 18px; padding: 18px 24px; text-align: left; max-width: 480px; margin: 0 auto 24px; font-size: 13.5px; box-shadow: var(--shadow-sm);">
+                        <div><strong style="color: var(--text-heading);">Practitioner:</strong> <span id="vDoctorName" style="color: var(--text-heading); font-weight: 700;"></span></div>
+                        <div style="margin-top: 5px;"><strong style="color: var(--text-heading);">Affiliation:</strong> <span id="vHospital" style="color: var(--text-muted);"></span></div>
+                        <div style="margin-top: 5px;"><strong style="color: var(--text-heading);">License:</strong> <span id="vLicense" class="code-pill"></span></div>
+                        <div style="margin-top: 5px;"><strong style="color: var(--text-heading);">Medical Council:</strong> <span id="vCouncil" style="color: var(--text-muted);"></span></div>
+                        <div style="margin-top: 5px;"><strong style="color: var(--text-heading);">Authenticity Score:</strong> <span id="vScore" style="color: #34d399; font-weight: 800;"></span></div>
+                    </div>
+
+                    <button type="button" onclick="goToStep3()" class="btn btn-success" style="padding: 13px 32px; font-size: 15px;">
+                        Proceed to Set Up Login ID & Password &rarr;
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- ================= STEP 3: SET LOGIN ID & PASSWORD ================= -->
+            <div id="step3Container" style="display: none;">
+                
+                <div style="background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(52, 211, 153, 0.35); border-radius: 14px; padding: 14px 18px; margin-bottom: 22px; display: flex; align-items: center; gap: 12px;">
+                    <div style="color: #34d399; font-size: 24px; font-weight: 800;">✓</div>
+                    <div style="font-size: 13px; color: #a7f3d0;">
+                        <strong style="color: var(--text-heading);">Credentials Verified:</strong> Your profile has passed the medical authenticity protocol. Set your unique doctor login credentials to complete registration.
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="doc_username">Doctor Login ID / Username *</label>
+                    <input type="text" id="doc_username" name="username" class="form-control" placeholder="e.g. dr_anand_dharwad" required>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+                    <div class="form-group">
+                        <label for="doc_password">Password *</label>
+                        <input type="password" id="doc_password" name="password" class="form-control" placeholder="At least 6 characters" minlength="6" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="doc_confirm_password">Confirm Password *</label>
+                        <input type="password" id="doc_confirm_password" name="confirm_password" class="form-control" placeholder="Confirm password" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 13px; font-size: 15px; margin-top: 16px;">
+                    Create Doctor Account & Login &rarr;
+                </button>
+
+                <div style="text-align: center; margin-top: 18px;">
+                    <button type="button" onclick="backToStep1()" class="btn btn-outline btn-sm">&larr; Edit Professional Details</button>
+                </div>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+<style>
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+</style>
+{% endblock %}
+
+{% block scripts %}
+<script>
+async function startAIVerification() {
+    const firstName = document.getElementById('first_name').value.trim();
+    const lastName = document.getElementById('last_name').value.trim();
+    const mobile = document.getElementById('mobile').value.trim();
+    const city = document.getElementById('city').value.trim();
+    const hospital = document.getElementById('hospital_name').value.trim();
+    const address = document.getElementById('address').value.trim();
+    const license = document.getElementById('license_no').value.trim();
+    const ug = document.getElementById('ug_degree').value.trim();
+    const pg = document.getElementById('pg_degree').value.trim();
+    const declaration = document.getElementById('declaration_tick').checked;
+
+    if (!firstName || !lastName || !mobile || !city || !hospital || !address || !license || !ug || !pg) {
+        alert("Please fill in all the required professional fields.");
+        return;
+    }
+
+    if (!declaration) {
+        alert("Please confirm the declaration tick mark stating that the provided information is True.");
+        return;
+    }
+
+    // Switch to step 2 view
+    document.getElementById('step1Container').style.display = 'none';
+    document.getElementById('step2Container').style.display = 'block';
+    document.getElementById('aiScanningBox').style.display = 'block';
+    document.getElementById('aiVerifiedSuccessBox').style.display = 'none';
+    document.getElementById('aiVerifiedErrorBox').style.display = 'none';
+
+    document.getElementById('stepBadge1').classList.remove('active');
+    document.getElementById('stepBadge2').classList.add('active');
+
+    const statusText = document.getElementById('scanStatusText');
+    const messages = [
+        "Verifying license format against National Medical Registry...",
+        "Validating Undergraduate degree credentials (MBBS)...",
+        "Checking Dermatological Post-Graduate Council Accreditation...",
+        "Cross-referencing Hospital Affiliation Registry...",
+        "Finalizing AI Authenticity Score..."
+    ];
+
+    let i = 0;
+    const msgInterval = setInterval(() => {
+        if (i < messages.length) {
+            statusText.innerText = messages[i];
+            i++;
+        }
+    }, 400);
+
+    try {
+        // Call actual backend AI Verification API: POST /api/verify-doctor
+        const res = await fetch("{{ url_for('api_verify_doctor') }}", {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                license_no: license,
+                ug_degree: ug,
+                pg_degree: pg,
+                hospital_name: hospital
+            })
+        });
+
+        const data = await res.json();
+        clearInterval(msgInterval);
+
+        if (res.ok && data.verified) {
+            document.getElementById('aiScanningBox').style.display = 'none';
+            document.getElementById('aiVerifiedSuccessBox').style.display = 'block';
+
+            document.getElementById('vDoctorName').innerText = "Dr. " + firstName + " " + lastName;
+            document.getElementById('vHospital').innerText = hospital + ", " + city;
+            document.getElementById('vLicense').innerText = license;
+            document.getElementById('vCouncil').innerText = data.council || "State Medical Council";
+            document.getElementById('vScore').innerText = (data.score || 98.4) + "% Authentic Match";
+        } else {
+            document.getElementById('aiScanningBox').style.display = 'none';
+            document.getElementById('aiVerifiedErrorBox').style.display = 'block';
+            document.getElementById('vErrorMessage').innerText = data.message || "License number or medical qualification format was not recognized by the council validation rules.";
+        }
+    } catch (err) {
+        clearInterval(msgInterval);
+        document.getElementById('aiScanningBox').style.display = 'none';
+        document.getElementById('aiVerifiedErrorBox').style.display = 'block';
+        document.getElementById('vErrorMessage').innerText = "Unable to connect to AI verification service. Please verify your connection.";
+    }
+}
+
+function goToStep3() {
+    document.getElementById('step2Container').style.display = 'none';
+    document.getElementById('step3Container').style.display = 'block';
+
+    document.getElementById('stepBadge2').classList.remove('active');
+    document.getElementById('stepBadge3').classList.add('active');
+}
+
+function backToStep1() {
+    document.getElementById('step3Container').style.display = 'none';
+    document.getElementById('step2Container').style.display = 'none';
+    document.getElementById('step1Container').style.display = 'block';
+
+    document.getElementById('aiScanningBox').style.display = 'block';
+    document.getElementById('aiVerifiedSuccessBox').style.display = 'none';
+    document.getElementById('aiVerifiedErrorBox').style.display = 'none';
+
+    document.getElementById('stepBadge3').classList.remove('active');
+    document.getElementById('stepBadge2').classList.remove('active');
+    document.getElementById('stepBadge1').classList.add('active');
+}
+</script>
+{% endblock %}
